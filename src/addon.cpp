@@ -97,8 +97,9 @@ static native_gtao::Settings load(effect_runtime *r) {
     float f;
     if ((get_config_value(r, "MugiNativeGTAO", c.key, f) ||
          get_config_value(r, "Mugishade", c.key, f)) &&
-        f >= c.low && f <= c.high)
-      v.*c.field = f;
+        f >= c.low && (f <= c.high || ((c.field == &native_gtao::Settings::world ||
+          c.field == &native_gtao::Settings::character) && f <= 12.f)))
+      v.*c.field = std::min(f, c.high);
   }
   return v;
 }

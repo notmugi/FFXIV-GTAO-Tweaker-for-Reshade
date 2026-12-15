@@ -22,30 +22,18 @@ struct Control {
 };
 inline constexpr Control controls[] = {
     {&Settings::world, "NativeGtaoStrength", "World AO strength",
-     "Shapes native visibility on supported world lighting only. 0 = no "
-     "red-channel AO; 1 = stock.",
-     0.f, 12.f},
+     "Strengthens overall world AO, Characters exclusive.", 0.0f, 4.0f},
     {&Settings::character, "NativeGtaoCharacterBoost", "Character AO strength",
-     "0 = no sampled AO, 1 = stock. Hair and eyes get half the added strength "
-     "above stock.",
-     0.f, 12.f},
+     "Strengthens overall Character AO, World exclusive. Hair and eyes recieve 50% AO strength", 0.0f, 4.0f},
     {&Settings::radius, "NativeGtaoRadius", "Radius multiplier",
-     "Scales both the search radius and distance cutoff; 1 uses the game's "
-     "radius.",
-     .25f, 3.f},
-    {&Settings::fade, "NativeGtaoFalloff",
-     "Falloff distance (fraction of radius)",
-     "Fraction of the radius over which occlusion fades out. 1 fades over the "
-     "entire radius.",
-     0.f, 1.f},
+     "Increase or decrease AO radius. Self explanatory.", 0.25f, 3.0f},
+    {&Settings::fade, "NativeGtaoFalloff", "Falloff distance",
+     "Control the distance over which the AO fades out. Higher values = closer-to-camera fade start.", 0.0f, 1.0f},
     {&Settings::floor, "NativeGtaoFloor", "Minimum visibility",
-     "Limits how dark the raw contact term can get before filtering; stock is "
-     "0.03.",
-     .01f, 1.f},
+     "Lower bound filtering. Increase to filter out darker AO areas", 0.01f, 1.0f},
     {&Settings::ambient, "NativeGtaoAmbient", "Coverage linearity",
-     "Blends supported world and character ambient terms toward the same "
-     "native visibility. 0 = stock weighting, 1 = equal weighting.",
-     0.f, 1.f},
+     "Moves the mid-point so that AO is more consistent across dark & light areas. Higher values = more linear distribution", 0.0f, 1.0f},
+
 };
 inline bool valid(const Settings &s) {
   for (auto &c : controls)

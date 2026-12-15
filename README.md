@@ -21,11 +21,9 @@ If the game updates, I may have to update the addon to support any changes made 
 
 The add-on, this README and third-party notices. **THIS REPOSITORY DOES NOT CONTAIN GAME SHADER CODE OR ASSETS. ALL RIGHTS BELONG TO SQUARE ENIX. this is simply a reshade addon to tweak the ingame AO.** The source includes matching metadata (stage, sizes, hashes, resource slots, instruction offsets), short checks of instruction shapes and our own patch instructions. When the game creates a matching shader, the add-on retains its bytes in memory and builds a private variant on demand. It substitutes the variant for the matching draw or dispatch, restores the original, and never writes either shader to disk or edits the game installation. ReShade may persist slider values in its own config.
 
-## Build and check
+## Build
 
 On Linux, install `clang-cl`, `lld-link` and supply a licensed x64 MSVC/Windows SDK xwin splat (`crt/` and `sdk/`). Run `XWIN_ROOT=/path/to/splat ./build.sh`. Output: `dist/MugiNativeGTAO.addon64`. Run `python3 package.py` to verify and build the release ZIP. No game files are needed for either step.
-
-The optional `tests/native_gtao.cpp` regression checks instruction changes, stock bypass, independent strengths and untouched tokens against locally held fixtures. Compile with `c++ -std=c++17 tests/native_gtao.cpp -o build/test` and run `build/test /path/to/local/fixtures` (file names are listed in the test). No fixtures are redistributed.
 
 Third-party attribution is in `notices/`. Unofficial; not affiliated with Square Enix or ReShade.
 **VIBE CODING NOTICE: this reshade addon is vibe coded dude, if that bothers you please go away instead of attacking me. i'm not a programmer and i just wanted to make something that could help improve performance when using reshade on FFXIV, as the ingame AO is significantly cheaper than any reshade effect i have tried, while looking fantastic.**
