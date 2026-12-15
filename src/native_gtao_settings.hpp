@@ -2,7 +2,7 @@
 namespace native_gtao {
 struct Settings {
   float world = 1, radius = 1, fade = 0, floor = .03f, ambient = 0,
-        character = 1, farRadius = 1, depthRange = 20;
+        character = 1, farRadius = 1;
   float strength(unsigned id) const {
     return id == 7 ? world
                    : ((id == 11 || id == 12) && character > 1
@@ -29,10 +29,8 @@ inline constexpr Control controls[] = {
      "AO radius multiplier close to the camera.", 0.25f, 3.0f},
     {&Settings::farRadius, "NativeGtaoMaxRadius", "Max radius",
      "AO radius multiplier in the distance. Match Min radius for a constant multiplier.", 0.25f, 3.0f},
-    {&Settings::depthRange, "NativeGtaoRadiusDepth", "Radius falloff distance",
-     "Camera-depth span over which Min radius grows to Max radius. Higher = slower growth.", 1.0f, 100.0f},
-    {&Settings::fade, "NativeGtaoFalloff", "Contact falloff",
-     "How much of the local AO radius fades at the edge. 0 uses the game setting.", 0.0f, 1.0f},
+    {&Settings::fade, "NativeGtaoFalloff", "Falloff distance",
+     "Control the distance over which the AO fades out. Higher values = closer-to-camera fade start.", 0.0f, 1.0f},
     {&Settings::floor, "NativeGtaoFloor", "Minimum visibility",
      "Lower bound filtering. Increase to filter out darker AO areas", 0.01f, 1.0f},
     {&Settings::ambient, "NativeGtaoAmbient", "Coverage linearity",

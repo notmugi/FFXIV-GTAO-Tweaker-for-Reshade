@@ -16,8 +16,7 @@ If the game updates, I may have to update the addon to support any changes made 
 | Character AO strength | Strengthens overall Character AO, World exclusive. Hair and eyes recieve 50% AO strength |
 | Min radius | Near-camera multiplier on the native AO radius. Existing radius settings carry over. |
 | Max radius | Far-camera multiplier. Equal to Min gives the old fixed multiplier. |
-| Radius falloff distance | Linear camera-depth span for the transition. The first unit uses Min; at one unit plus this distance, the multiplier reaches Max and stays there. |
-| Contact falloff | Softens the outer portion of each local AO search, independently of camera depth. 0 uses the game setting. |
+| Falloff distance | Control the distance over which the AO fades out. Higher values = closer-to-camera fade start. |
 | Minimum visibility | Lower bound filtering. Increase to filter out darker AO areas |
 | Coverage linearity | Moves the mid-point so that AO is more consistent across dark & light areas. Higher values = more linear distribution |
 

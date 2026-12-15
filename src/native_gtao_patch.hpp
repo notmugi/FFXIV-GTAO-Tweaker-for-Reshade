@@ -169,7 +169,7 @@ inline std::vector<uint8_t> variant(const std::vector<uint8_t> &original,
       // biased linear center depth used to project this same radius to pixels.
       Word viewZ = high ? 4 : 3, scratch = high ? 3 : 0;
       if (!at(399, {0x07000038, 0x100042, viewZ, 0x10001a, 1, 0x4001, 0x3f7fcb92})) return {};
-      float inv = 1.f / s.depthRange;
+      constexpr float inv = 1.f / 20.f; // automatic near-to-far transition
       w.insert(w.begin()+530, {
         0x09002032,0x100082,scratch,0x10002a,viewZ,0x4001,bits(inv),0x4001,bits(-inv),
         0x09000032,0x100082,scratch,0x10003a,scratch,0x4001,bits(s.farRadius-s.radius),0x4001,bits(s.radius),
