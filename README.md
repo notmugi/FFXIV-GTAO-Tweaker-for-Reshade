@@ -28,7 +28,9 @@ Upgrading from an older filename? Remove the previous GTAO `.addon64` so ReShade
 
 If the game updates, I may have to update the addon to support any changes made to the graphics pipeline. please be patient, as i work a full time job. please submit your issues and PRs, i will get around to looking at them asap.
 
-## Performance
+## Performance and settings
+(values a bit lower across the board due to me using lossless framegen at the time of testing)
+
 All other factors equal, using NO ambient occlusion, ingame or reshade-based, my game reaches about 106fps standing still in the lavender beds @ 4k on my 7900xtx. Using my XeGTAO reshade implementation, it drops me down to about 79fps. On Quality ingame GTAO with no reshade XeGTAO, I get about 94 fps. using GTAO standard ingame, I get about 100. This means in the best possible scenerio this new setup should only net you a rough -6% as opposed to the rough -27% we were getting with the reshade-based XeGTAO.
 
 | Control | Effect |
