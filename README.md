@@ -1,10 +1,12 @@
-# Mugi Native GTAO
+# FFXIV GTAO Tweaker for Reshade
 
 A standalone 64-bit ReShade add-on for Final Fantasy XIV's **native** D3D11 GTAO. Hijacks the game's existing GTAO effect and enables deeper customization of the effect. works on **both Quality and Standard GTAO options**
 
 ## Install
 
-Download the ZIP from [Releases](https://github.com/notmugi/MugiNativeGTAO/releases), extract `MugiNativeGTAO.addon64` next to `ffxiv_dx11.exe` (or into ReShade's configured add-on directory), then restart FFXIV. Enable it in the Reshade Addons tab, and then enable in-game GTAO, Standard or Quality. Controls are under **ReShade → Add-ons → Mugi Native GTAO**. Use **Reset to stock** for a neutral baseline.
+Download the ZIP from [Releases](https://github.com/notmugi/FFXIV-GTAO-Tweaker-for-Reshade/releases), extract `FFXIV GTAO Tweaker for Reshade.addon64` next to `ffxiv_dx11.exe` (or into ReShade's configured add-on directory), then restart FFXIV. Enable it in the Reshade Addons tab, and then enable in-game GTAO, Standard or Quality. Controls are under **ReShade → Add-ons → FFXIV GTAO Tweaker for Reshade**. Use **Reset to stock** for a neutral baseline.
+
+Upgrading from a release before v0.2.2? Remove the previous `.addon64` so ReShade loads only one copy. Leave the previous INI in place; your settings are imported on first launch.
 
 If the game updates, I may have to update the addon to support any changes made to the graphics pipeline. please be patient, as i work a full time job. please submit your issues and PRs, i will get around to looking at them asap.
 
@@ -19,11 +21,11 @@ If the game updates, I may have to update the addon to support any changes made 
 
 ## What's in the download?
 
-The add-on, this README and third-party notices. **THIS REPOSITORY DOES NOT CONTAIN GAME SHADER CODE OR ASSETS. ALL RIGHTS BELONG TO SQUARE ENIX. this is simply a reshade addon to tweak the ingame AO.** The source includes matching metadata (stage, sizes, hashes, resource slots, instruction offsets), short checks of instruction shapes and our own patch instructions. When the game creates a matching shader, the add-on retains its bytes in memory and builds a private variant on demand. It substitutes the variant for the matching draw or dispatch, restores the original, and never writes either shader to disk or edits the game installation. Settings are stored in `MugiNativeGTAO.ini` next to `ffxiv_dx11.exe`. On first launch, the add-on imports existing AO values from ReShade if available, otherwise it uses stock defaults. Slider edits and Reset write only the dedicated INI.
+The add-on, this README and third-party notices. **THIS REPOSITORY DOES NOT CONTAIN GAME SHADER CODE OR ASSETS. ALL RIGHTS BELONG TO SQUARE ENIX. this is simply a reshade addon to tweak the ingame AO.** The source includes matching metadata (stage, sizes, hashes, resource slots, instruction offsets), short checks of instruction shapes and our own patch instructions. When the game creates a matching shader, the add-on retains its bytes in memory and builds a private variant on demand. It substitutes the variant for the matching draw or dispatch, restores the original, and never writes either shader to disk or edits the game installation. Settings are stored in `FFXIV GTAO Tweaker for Reshade.ini` next to `ffxiv_dx11.exe`. On first launch, the add-on imports existing AO values from ReShade if available, otherwise it uses stock defaults. Slider edits and Reset write only the dedicated INI.
 
 ## Build
 
-On Linux, install `clang-cl`, `lld-link` and supply a licensed x64 MSVC/Windows SDK xwin splat (`crt/` and `sdk/`). Run `XWIN_ROOT=/path/to/splat ./build.sh`. Output: `dist/MugiNativeGTAO.addon64`. Run `python3 package.py` to verify and build the release ZIP. No game files are needed for either step.
+On Linux, install `clang-cl`, `lld-link` and supply a licensed x64 MSVC/Windows SDK xwin splat (`crt/` and `sdk/`). Run `XWIN_ROOT=/path/to/splat ./build.sh`. Output: `dist/FFXIV GTAO Tweaker for Reshade.addon64`. Run `python3 package.py` to verify and build the release ZIP. No game files are needed for either step.
 
 Third-party attribution is in `notices/`. Unofficial; not affiliated with Square Enix or ReShade.
 **VIBE CODING NOTICE: this reshade addon is vibe coded dude, if that bothers you please go away instead of attacking me. i'm not a programmer and i just wanted to make something that could help improve performance when using reshade on FFXIV, as the ingame AO is significantly cheaper than any reshade effect i have tried, while looking fantastic.**

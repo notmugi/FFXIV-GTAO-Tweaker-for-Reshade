@@ -103,12 +103,21 @@ static bool save(const native_gtao::Settings &v) {
     section.push_back(L'\0');
   }
   if (WritePrivateProfileSectionW(L"NativeGTAO", section.c_str(), iniPath.c_str())) return true;
-  log::message(log::level::warning, "Could not save MugiNativeGTAO.ini; settings apply to this session only.");
+  log::message(log::level::warning, "Could not save FFXIV GTAO Tweaker for Reshade.ini; settings apply to this session only.");
   return false;
 }
 static native_gtao::Settings load(effect_runtime *r) {
   native_gtao::Settings v;
   bool migrate = GetFileAttributesW(iniPath.c_str()) == INVALID_FILE_ATTRIBUTES && GetLastError() == ERROR_FILE_NOT_FOUND;
+  // Import the previous release's INI once; never overwrite an existing new config.
+  if (migrate) {
+    auto legacy = iniPath.substr(0, iniPath.find_last_of(L"\\/") + 1) + L"MugiNativeGTAO.ini";
+    if (CopyFileW(legacy.c_str(), iniPath.c_str(), TRUE) || GetLastError() == ERROR_FILE_EXISTS) migrate = false;
+    else if (GetLastError() != ERROR_FILE_NOT_FOUND) {
+      log::message(log::level::warning, "Could not import the previous GTAO config.");
+      return v;
+    }
+  }
   for (auto &c : native_gtao::controls) {
     float f = 0;
     if (migrate) {
@@ -406,7 +415,7 @@ static bool indirect(command_list *c, indirect_command op, resource args,
       ctx->DrawIndexedInstancedIndirect(b, UINT(offset));
   });
 }
-extern "C" __declspec(dllexport) const char *NAME = "Mugi Native GTAO";
+extern "C" __declspec(dllexport) const char *NAME = "FFXIV GTAO Tweaker for Reshade";
 extern "C" __declspec(dllexport) const char *DESCRIPTION =
     "Independent native GTAO controls for FFXIV (D3D11)";
 extern "C" __declspec(dllexport) bool AddonInit(HMODULE mod, HMODULE rs) {
@@ -414,7 +423,7 @@ extern "C" __declspec(dllexport) bool AddonInit(HMODULE mod, HMODULE rs) {
   if (!n || n >= 32768) return false;
   iniPath.assign(exe, n); auto sep = iniPath.find_last_of(L"\\/");
   if (sep == std::wstring::npos) return false;
-  iniPath.replace(sep+1, std::wstring::npos, L"MugiNativeGTAO.ini");
+  iniPath.replace(sep+1, std::wstring::npos, L"FFXIV GTAO Tweaker for Reshade.ini");
   auto gui = reinterpret_cast<const imgui_function_table *(*)(uint32_t)>(
       GetProcAddress(rs, "ReShadeGetImGuiFunctionTable"));
   if (!gui || !gui(IMGUI_VERSION_NUM) || !register_addon(mod, rs))
