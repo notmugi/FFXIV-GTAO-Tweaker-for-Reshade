@@ -82,7 +82,8 @@ inline std::vector<uint8_t> variant(const std::vector<uint8_t> &original,
     }
     if (!reg)
       return {};
-    float t = std::min(s.character - 1.f, 1.f) * ((id == 11 || id == 12) ? .5f : 1.f);
+    const float characterChange = 3.f * (s.character - 1.f);
+    float t = std::min(characterChange, 1.f) * ((id == 11 || id == 12) ? .5f : 1.f);
     // These two reviewed patterns consume (V-1), optionally material weighted.
     // Lift the 0.65 response toward unity without touching unrelated light.
     size_t start = i + 11, gain = 0;
@@ -129,7 +130,7 @@ inline std::vector<uint8_t> variant(const std::vector<uint8_t> &original,
                 site.reg, v, site.reg});
     else if (boost) {
       // V / (1 + k*(1-V)): deepen midtones without a hard floor or negative visibility.
-      float k = 3.f * (s.character - 1.f);
+      float k = 3.f * characterChange;
       // Interpolate the added darkening, not the nonlinear curve parameter, on eyes/hair.
       bool half = id == 11 || id == 12;
       Words edit = {0x09000032, 0x100012, reg, v, site.reg, 0x4001, bits(-k),
