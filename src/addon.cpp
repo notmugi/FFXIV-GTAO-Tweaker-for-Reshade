@@ -418,6 +418,7 @@ static bool indirect(command_list *c, indirect_command op, resource args,
   });
 }
 extern "C" __declspec(dllexport) const char *NAME = "FFXIV GTAO Tweaker for Reshade";
+extern "C" __declspec(dllexport) const char *AUTHOR = "mugi1 / notmugi";
 extern "C" __declspec(dllexport) const char *DESCRIPTION =
     "Independent native GTAO controls for FFXIV (D3D11)";
 extern "C" __declspec(dllexport) bool AddonInit(HMODULE mod, HMODULE rs) {
