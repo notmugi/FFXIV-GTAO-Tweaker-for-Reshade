@@ -4,7 +4,7 @@ from struct import unpack_from
 from zipfile import ZipFile, ZIP_DEFLATED
 
 root = Path(__file__).resolve().parent
-addon = root / 'dist/FFXIV GTAO Tweaker for Reshade.addon64'
+addon = root / 'dist/XIVGTAO_Tweaker.addon64'
 files = [addon, root/'README.md', *sorted((root/'notices').glob('*.txt'))]
 for path in files:
     data = path.read_bytes()
