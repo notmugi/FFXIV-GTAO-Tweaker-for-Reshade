@@ -119,6 +119,7 @@ static native_gtao::Settings load(effect_runtime *r) {
     }
   }
   for (auto &c : native_gtao::controls) {
+    if (c.field == &native_gtao::Settings::farRadius) v.farRadius = v.radius; // old INIs used one radius
     float f = 0;
     if (migrate) {
       if (!get_config_value(r, "MugiNativeGTAO", c.key, f) && !get_config_value(r, "Mugishade", c.key, f)) continue;
@@ -132,6 +133,7 @@ static native_gtao::Settings load(effect_runtime *r) {
     }
     if (f >= c.low && f <= c.high) v.*c.field = f;
   }
+  v.farRadius = std::max(v.farRadius, v.radius);
   if (migrate) save(v);
   return v;
 }
@@ -169,8 +171,8 @@ static void panel(effect_runtime *r) {
   auto &v = s->editing;
   bool commit = false;
   for (auto &c : native_gtao::controls) {
-    ImGui::SliderFloat(c.label, &(v.*c.field), c.low, c.high, "%.2f",
-                           ImGuiSliderFlags_AlwaysClamp);
+    if (ImGui::SliderFloat(c.label, &(v.*c.field), c.low, c.high, "%.2f", ImGuiSliderFlags_AlwaysClamp))
+      v.farRadius = std::max(v.radius, v.farRadius);
     commit |= ImGui::IsItemDeactivatedAfterEdit();
     if (ImGui::IsItemHovered())
       ImGui::SetTooltip("%s", c.tip);
