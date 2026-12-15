@@ -30,7 +30,11 @@ On Linux, install `clang-cl`, `lld-link` and supply a licensed x64 MSVC/Windows 
 
 ## License
 
-Original add-on code, build scripts and documentation are under [0BSD](LICENSE). You can use, modify, sell or redistribute our work without attribution or publishing your changes. This grant covers only rights held by the project's authors.
+Copyright © 2026 mugi1 / notmugi. Starting with v0.3.6, the project's original code, build scripts and documentation are licensed under the [GNU General Public License, version 3 only](LICENSE) (GPL-3.0-only), with the narrow linking permission below. If you distribute a modified version of this add-on, recipients must get the GPL rights, including access to the corresponding source. You do not need to publish private edits or submit changes upstream. The earlier v0.3.5 release remains available under 0BSD.
+
+**Additional permission under GPLv3 section 7:** The copyright holder permits linking this add-on with ReShade, the FFXIV host and the Microsoft Windows SDK and Visual C++ runtime libraries used by its build, and conveying the resulting add-on without providing source for those named external components. This permission does not extend to modifications of the add-on itself or grant redistribution rights to anyone else's code or assets.
+
+The corresponding source and build scripts for each GPL binary release are available as the source archive on the same release page.
 
 Third-party headers and compiled runtime components retain their own terms. When redistributing the bundled add-on, keep the [third-party notices](notices/Components.txt) and accompanying license texts. This license grants no rights to FFXIV game code, assets or trademarks.
 
