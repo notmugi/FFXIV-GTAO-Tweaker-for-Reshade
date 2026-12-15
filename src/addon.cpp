@@ -4,6 +4,8 @@
 #include "surface.hpp"
 #include <algorithm>
 #include <array>
+#include <charconv>
+#include <string>
 #include <d3d11_1.h>
 #include <imgui.h>
 #include <mutex>
@@ -65,7 +67,7 @@ struct __declspec(uuid("3601bed9-0e31-48db-96f2-89b5751ab45e")) State {
   command_list *immediate = nullptr;
   bool custom = false, resolved = false;
   xiv::Surface surface;
-  native_gtao::Settings settings;
+  native_gtao::Settings settings, editing;
   ComPtr<ID3D11ComputeShader> cs[2];
   bool attempted[2]{};
   std::unordered_map<UINT, ComPtr<ID3D11PixelShader>> ps;
@@ -91,16 +93,37 @@ static void deviceEnd(device *d) {
   if (state(d))
     d->destroy_private_data<State>();
 }
+static std::wstring iniPath;
+static bool save(const native_gtao::Settings &v) {
+  std::wstring section;
+  for (auto &c : native_gtao::controls) {
+    char value[32]; auto result = std::to_chars(value, value + sizeof value, v.*c.field);
+    if (result.ec != std::errc{}) return false;
+    section.append(c.key, c.key + strlen(c.key)).append(L"=").append(value, result.ptr);
+    section.push_back(L'\0');
+  }
+  if (WritePrivateProfileSectionW(L"NativeGTAO", section.c_str(), iniPath.c_str())) return true;
+  log::message(log::level::warning, "Could not save MugiNativeGTAO.ini; settings apply to this session only.");
+  return false;
+}
 static native_gtao::Settings load(effect_runtime *r) {
   native_gtao::Settings v;
+  bool migrate = GetFileAttributesW(iniPath.c_str()) == INVALID_FILE_ATTRIBUTES && GetLastError() == ERROR_FILE_NOT_FOUND;
   for (auto &c : native_gtao::controls) {
-    float f;
-    if ((get_config_value(r, "MugiNativeGTAO", c.key, f) ||
-         get_config_value(r, "Mugishade", c.key, f)) &&
-        f >= c.low && (f <= c.high || ((c.field == &native_gtao::Settings::world ||
-          c.field == &native_gtao::Settings::character) && f <= 12.f)))
-      v.*c.field = std::min(f, c.high);
+    float f = 0;
+    if (migrate) {
+      if (!get_config_value(r, "MugiNativeGTAO", c.key, f) && !get_config_value(r, "Mugishade", c.key, f)) continue;
+      if ((c.field == &native_gtao::Settings::world || c.field == &native_gtao::Settings::character) && f <= 12.f) f = std::min(f, c.high);
+    } else {
+      std::wstring key(c.key, c.key + strlen(c.key)); wchar_t text[64];
+      DWORD n = GetPrivateProfileStringW(L"NativeGTAO", key.c_str(), L"", text, 64, iniPath.c_str());
+      if (!n || n >= 63) continue;
+      std::string value(text, text+n); auto parsed = std::from_chars(value.data(), value.data()+value.size(), f);
+      if (parsed.ec != std::errc{} || parsed.ptr != value.data()+value.size()) continue;
+    }
+    if (f >= c.low && f <= c.high) v.*c.field = f;
   }
+  if (migrate) save(v);
   return v;
 }
 static void frame(effect_runtime *r) {
@@ -118,7 +141,7 @@ static void init(effect_runtime *r) {
     std::lock_guard lock(s->lock);
     ++s->runtimes;
     s->immediate = r->get_command_queue()->get_immediate_command_list();
-    s->apply(load(r));
+    s->apply(s->editing = load(r));
   }
 }
 static void end(effect_runtime *r) {
@@ -133,24 +156,23 @@ static void panel(effect_runtime *r) {
   auto s = state(r->get_device());
   if (!s)
     return;
-  auto v = load(r);
+  std::lock_guard lock(s->lock);
+  auto &v = s->editing;
   bool commit = false;
   for (auto &c : native_gtao::controls) {
-    if (ImGui::SliderFloat(c.label, &(v.*c.field), c.low, c.high, "%.2f",
-                           ImGuiSliderFlags_AlwaysClamp))
-      set_config_value(r, "MugiNativeGTAO", c.key, v.*c.field);
+    ImGui::SliderFloat(c.label, &(v.*c.field), c.low, c.high, "%.2f",
+                           ImGuiSliderFlags_AlwaysClamp);
     commit |= ImGui::IsItemDeactivatedAfterEdit();
     if (ImGui::IsItemHovered())
       ImGui::SetTooltip("%s", c.tip);
   }
   if (ImGui::SmallButton("Reset to stock")) {
     v = {};
-    for (auto &c : native_gtao::controls)
-      set_config_value(r, "MugiNativeGTAO", c.key, v.*c.field);
+
     commit = true;
   }
   if (commit) {
-    std::lock_guard lock(s->lock);
+    save(v);
     s->apply(v);
   }
 }
@@ -388,6 +410,11 @@ extern "C" __declspec(dllexport) const char *NAME = "Mugi Native GTAO";
 extern "C" __declspec(dllexport) const char *DESCRIPTION =
     "Independent native GTAO controls for FFXIV (D3D11)";
 extern "C" __declspec(dllexport) bool AddonInit(HMODULE mod, HMODULE rs) {
+  wchar_t exe[32768]; DWORD n = GetModuleFileNameW(nullptr, exe, 32768);
+  if (!n || n >= 32768) return false;
+  iniPath.assign(exe, n); auto sep = iniPath.find_last_of(L"\\/");
+  if (sep == std::wstring::npos) return false;
+  iniPath.replace(sep+1, std::wstring::npos, L"MugiNativeGTAO.ini");
   auto gui = reinterpret_cast<const imgui_function_table *(*)(uint32_t)>(
       GetProcAddress(rs, "ReShadeGetImGuiFunctionTable"));
   if (!gui || !gui(IMGUI_VERSION_NUM) || !register_addon(mod, rs))

@@ -19,7 +19,7 @@ If the game updates, I may have to update the addon to support any changes made 
 
 ## What's in the download?
 
-The add-on, this README and third-party notices. **THIS REPOSITORY DOES NOT CONTAIN GAME SHADER CODE OR ASSETS. ALL RIGHTS BELONG TO SQUARE ENIX. this is simply a reshade addon to tweak the ingame AO.** The source includes matching metadata (stage, sizes, hashes, resource slots, instruction offsets), short checks of instruction shapes and our own patch instructions. When the game creates a matching shader, the add-on retains its bytes in memory and builds a private variant on demand. It substitutes the variant for the matching draw or dispatch, restores the original, and never writes either shader to disk or edits the game installation. ReShade may persist slider values in its own config.
+The add-on, this README and third-party notices. **THIS REPOSITORY DOES NOT CONTAIN GAME SHADER CODE OR ASSETS. ALL RIGHTS BELONG TO SQUARE ENIX. this is simply a reshade addon to tweak the ingame AO.** The source includes matching metadata (stage, sizes, hashes, resource slots, instruction offsets), short checks of instruction shapes and our own patch instructions. When the game creates a matching shader, the add-on retains its bytes in memory and builds a private variant on demand. It substitutes the variant for the matching draw or dispatch, restores the original, and never writes either shader to disk or edits the game installation. Settings are stored in `MugiNativeGTAO.ini` next to `ffxiv_dx11.exe`. On first launch, the add-on imports existing AO values from ReShade if available, otherwise it uses stock defaults. Slider edits and Reset write only the dedicated INI.
 
 ## Build
 
