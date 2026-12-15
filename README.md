@@ -10,6 +10,16 @@ Select an image for a larger view.
 |:---:|:---:|:---:|
 | [![Default AO](docs/comparison/default.webp)](docs/comparison/default.webp) | [![Tweaked AO](docs/comparison/tweaked.webp)](docs/comparison/tweaked.webp) | [![Cranked AO](docs/comparison/cranked.webp)](docs/comparison/cranked.webp) |
 
+Some comparison images to show effect. Tweaked is my personal preset with values shown below this. cranked is just all the values pushed to amplify the AO as much as possible.
+
+**Personal preset from the "Tweaked" preview:**
+- World strength 1.5
+- Character strength 1.3
+- min radius 0.9
+- max radius 1.5
+- coverage linearity 0.85
+- falloff dist and min vis default
+
 ## Install
 
 Download the ZIP from [Releases](https://github.com/notmugi/FFXIV-GTAO-Tweaker-for-Reshade/releases), extract `XIVGTAO_Tweaker.addon64` next to `ffxiv_dx11.exe` (or into ReShade's configured add-on directory), then restart FFXIV. Enable it in the Reshade Addons tab, and then enable in-game GTAO, Standard or Quality. Controls are under **ReShade → Add-ons → FFXIV GTAO Tweaker for Reshade**. Use **Reset to stock** for a neutral baseline.
