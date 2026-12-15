@@ -22,11 +22,17 @@ If the game updates, I may have to update the addon to support any changes made 
 
 ## What's in the download?
 
-The add-on, this README and third-party notices. **THIS REPOSITORY DOES NOT CONTAIN GAME SHADER CODE OR ASSETS. ALL RIGHTS BELONG TO SQUARE ENIX. this is simply a reshade addon to tweak the ingame AO.** The source includes matching metadata (stage, sizes, hashes, resource slots, instruction offsets), short checks of instruction shapes and our own patch instructions. When the game creates a matching shader, the add-on retains its bytes in memory and builds a private variant on demand. It substitutes the variant for the matching draw or dispatch, restores the original, and never writes either shader to disk or edits the game installation. Settings are stored in `FFXIV GTAO Tweaker for Reshade.ini` next to `ffxiv_dx11.exe`. On first launch, the add-on imports existing AO values from ReShade if available, otherwise it uses stock defaults. Slider edits and Reset write only the dedicated INI.
+The add-on, this README, the project license and third-party notices. **THIS REPOSITORY DOES NOT CONTAIN GAME SHADER CODE OR ASSETS. RIGHTS TO FFXIV REMAIN WITH SQUARE ENIX. this is simply a reshade addon to tweak the ingame AO.** The source includes matching metadata (stage, sizes, hashes, resource slots, instruction offsets), short checks of instruction shapes and our own patch instructions. When the game creates a matching shader, the add-on retains its bytes in memory and builds a private variant on demand. It substitutes the variant for the matching draw or dispatch, restores the original, and never writes either shader to disk or edits the game installation. Settings are stored in `FFXIV GTAO Tweaker for Reshade.ini` next to `ffxiv_dx11.exe`. On first launch, the add-on imports existing AO values from ReShade if available, otherwise it uses stock defaults. Slider edits and Reset write only the dedicated INI.
 
 ## Build
 
 On Linux, install `clang-cl`, `lld-link` and supply a licensed x64 MSVC/Windows SDK xwin splat (`crt/` and `sdk/`). Run `XWIN_ROOT=/path/to/splat ./build.sh`. Output: `dist/XIVGTAO_Tweaker.addon64`. Run `python3 package.py` to verify and build the release ZIP. No game files are needed for either step.
 
-Third-party attribution is in `notices/`. Unofficial; not affiliated with Square Enix or ReShade.
+## License
+
+Original add-on code, build scripts and documentation are under [0BSD](LICENSE). You can use, modify, sell or redistribute our work without attribution or publishing your changes. This grant covers only rights held by the project's authors.
+
+Third-party headers and compiled runtime components retain their own terms. When redistributing the bundled add-on, keep the [third-party notices](notices/Components.txt) and accompanying license texts. This license grants no rights to FFXIV game code, assets or trademarks.
+
+Unofficial; not affiliated with Square Enix or ReShade.
 **VIBE CODING NOTICE: this reshade addon is vibe coded dude, if that bothers you please go away instead of attacking me. i'm not a programmer and i just wanted to make something that could help improve performance when using reshade on FFXIV, as the ingame AO is significantly cheaper than any reshade effect i have tried, while looking fantastic.**

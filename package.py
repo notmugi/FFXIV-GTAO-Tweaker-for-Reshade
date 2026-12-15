@@ -5,7 +5,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 root = Path(__file__).resolve().parent
 addon = root / 'dist/XIVGTAO_Tweaker.addon64'
-files = [addon, root/'README.md', *sorted((root/'notices').glob('*.txt'))]
+files = [addon, root/'README.md', root/'LICENSE', *sorted((root/'notices').glob('*.txt'))]
 for path in files:
     data = path.read_bytes()
     i = data.find(b'DXBC')
